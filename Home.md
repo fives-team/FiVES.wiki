@@ -9,6 +9,23 @@ Plugins are loaded during the startup routine of the server. Once the server is 
 
 During the startup, FiVES automatically loads all plugins that are contained in the FiVES' plugin folder. This folder can be specified in the configuration file (Fives.exe.config). Plugins are not loaded in any specific order. If there are any dependencies between plugins that demand for one plugin to be loaded before another, this dependency must be specified in the code of the plugins (see next section on how to write plugins). If loading a plugin fails for any reason, its capabilities are not available for the running server. A failing plugin, however, will not influence any of the other plugins, unless they depend on the failed plugin.
 
+### Writing Plugins
+
+A plugin is written as a C# library that implements FiVES _IPluginInitializer_ Interface:
+<pre>
+    public interface IPluginInitializer
+    {
+        string GetName();
+        List<string> GetDependencies();
+        void Initialize();
+    }
+</pre>
+
+With the following methods:
+* GetName: Returns the name of the Plugin
+* GetDependencies: A list of the names of all plugins the new plugin depends on
+* Initialize: This function is called by PluginLoader when the plugin is loaded
+
 ## Network synchronization
 
 ### KIARA Services
