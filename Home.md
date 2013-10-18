@@ -13,4 +13,4 @@ During the startup, FiVES automatically loads all plugins that are contained in 
 
 ### KIARA Services
 
-FiVES exposes a set of functions to KIARA. Clients use these functions to send data to the server and register to receive updates from the server. For a list of services and functions that are currently implemented in FiVES, please have a look at the documentation of the [[KIARA-Service-Interface]].
+FiVES exposes a set of functions to KIARA. Clients use these functions to send data to the server and register to receive updates from the server. The functions that contribute to the KIARA-Service-Interface are usually introduced by plugins that also introduce the components and attributes which are effected by the respective service function. For a list of services and functions that are currently implemented in FiVES, please have a look at the documentation of the [[KIARA-Service-Interface]].
