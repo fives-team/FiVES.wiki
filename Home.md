@@ -29,6 +29,19 @@ With the following methods:
 Note that there is no protection or detection of circular dependencies of the plugins. It is up to the
 developers to ensure that there no such dependencies. If such a dependecy loop is present, none of these plugins will be initialized. Similarly, if a plugin depends on another plugin that is never initialized or loaded, the first plugin will never be initialized either
 
+### Defining new Components
+
+Plugins introduce new Components by first defining the components' layouts and then register these layouts to the registry. A component layout defines the set of attributes that form the component by specifying the attributes' types and names. Attributes can be of any standard type that supports implicit cast.
+New attributes are defined on a layout using _addAttribute_
+
+
+`public void AddAttribute<T>(string name);`
+
+`public void AddAttribute<T>(string name, object defaultValue);`
+
+
+Specifying no default value will use the attribute's type's default value instead.
+ As soon as the plugin was loaded, the new component and its attributes can be accessed via the square bracket operator.
 ## Network synchronization
 
 ### KIARA Services
