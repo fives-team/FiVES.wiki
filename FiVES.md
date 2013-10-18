@@ -1,4 +1,12 @@
-Welcome to the FiVES wiki!
+Welcome to the FiVES wiki! In the following, you will find an overview of main concepts of FiVES. For a more detailed description on the different aspects, please have a look at the respective documentation pages:
+
+**Architecture and implementation details:**
+
+* [[FiVES Architecture]]
+* [[Web Client]]
+
+**Development Guidelines:**
+* [[Manual Tests]]
 
 ## World Representation
 
