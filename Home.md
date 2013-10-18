@@ -1,5 +1,25 @@
 Welcome to the FiVES wiki!
 
+## World Representation
+
+FiVES stores the world internally represented in a ECA (_Entity-Component-Attribute_) model. In this model, every object in the world is represented as an _Entity_. Entities don't carry any data on their own. They can be considered as 'empty objects'. Instead, information is attached to entities by specifying _Components_, which in turn contain a set of typed _Attributes_ . That means, that the information that describes an entity is entirely contained in its components.
+
+FiVES does not make any assumptions about what components are needed to describe an Entity in a meaningful way, i.e. there are no components that are added to entities by default. It's completely up to the user to decide for which components to use by picking the respective set of FiVES plugins (see next section).
+
+### Accessing Components
+
+As soon as a component was added to an entity, it can be accessed via the square bracket operator (_[]_) and the component's name. Attributes of the component can be accessed analogously on the component:
+
+<pre>
+entity["position"]["x"] = 4.0f; // sets x coordinate of entities position
+float x = (float)entity["position"]["x"]; // we need a cast here as attributes store their values as object internally
+Console.WriteLine(x); // Output: '4.0'
+</pre>
+
+
+ When trying to access a component or one of its attributes that is known to FiVES (thus was previously introduced by a plugin), but not yet instantiated, it gets instantiated upon first access (_lazy initialization_). For the case of attributes, their value is set to the default value specified by the plugin upon initialization.
+When trying to access a component or attribute that was not introduced by a plugin before, either by trying to access components of a plugin that was not loaded, or by providing a wrong name of component or attribute, the user will encounter an exception.
+
 ## Plugin System
 
 FiVES core is a very slim and simple application. The main functionality is provided by plugins. Plugins both introduce new components and attributes that can be accessed on entities, and implement a piece of logic to enhance the capabilities of the FiVES system.
