@@ -26,6 +26,9 @@ With the following methods:
 * GetDependencies: A list of the names of all plugins the new plugin depends on
 * Initialize: This function is called by PluginLoader when the plugin is loaded
 
+Note that there is no protection or detection of circular dependencies of the plugins. It is up to the
+developers to ensure that there no such dependencies. If such a dependecy loop is present, none of these plugins will be initialized. Similarly, if a plugin depends on another plugin that is never initialized or loaded, the first plugin will never be initialized either
+
 ## Network synchronization
 
 ### KIARA Services
