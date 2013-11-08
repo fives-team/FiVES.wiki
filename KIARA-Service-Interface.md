@@ -1,4 +1,3 @@
-
 This page will contain the list of functions exposed by the server to the client and vice versa. It should be updated whenever interface changes. Functions below are grouped by the part which implement them (server or client) and grouped by the service. Full name of functions are composed as _<service-name>.<function-name>_, e.g. _kiara.implements_.
 
 ## Server functions (to be called by client)
@@ -105,8 +104,23 @@ private void NotifyAboutObjectUpdates(string sessionKey, Action< List<ClientMana
 ### Service _avatar_
 
 <pre>
+// Lets a connected client query the guid of the entity that was created for the avatar
+string setAvatarEntityGuid(string sessionKey);
+
 // Changes the appearance of the avatar by replacing the `meshURI` and `scale` in respective entity.
 void changeAppearance(string sessionKey, string meshURI, Vector scale);
+
+// Initiates a motion of the avatar entity with the specified velocity
+void startAvatarMotionInDirection(string sessionKey, Vector velocity);
+
+// Sets the move speed of a forward- or backward motion (positive amount for forward, negative for backward)
+void setForwardBackwardMotion(string sessionKey, float amount);
+
+// Sets the move speed of a left- or right motion
+void setLeftRightMotion(string sessionKey, float amount);
+
+// Initiates a spin of the avatar around a provided axis
+void setAvatarSpinAroundAxis(string sessionKey, Vector axis, float angle);
 </pre>
 
 ## Client functions (to be called by server)
