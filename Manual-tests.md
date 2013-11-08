@@ -38,20 +38,30 @@ For Mono .Net:
 4. Open the web-page in a second window
 5. Login with username "2"
 6. Select "Create / Random Entities" in client "1"
-7. Select "Actions / Move Entities" in client "2"
-8. Select "Actions / Spin Entities" in client "1"
-9. Open the web-page in a third window
-10. Login with username "3"
+
+_Additional steps with **Avatar** Plugin loaded_:
+
+7. Move around in Client 1 using W, A, S, D control
+8. Move around in Client 2 using W, A, S, D control
 
 _Additional steps with **Persistence** Plugin loaded_:
 
-11. Close browser instances of user 1 and 2
-12. Stop and restart the server
-13. Open a new browser window and log in as user 4
+9. Close browser instances of user 1 and 2
+10. Stop and restart the server
+11. Open a new browser window and log in as user 3
 
-**Expected outcome:** All Entities should perform synchronized motion in all 3 clients.
+_Additional steps with **both** plugins loaded_ :
 
-_With **Persistence** Plugin loaded_: The scene state displayed in Client 4 should be the same as still visible in Client 3 from before the server restart
+12. Open 2 browser windows and log in as user 1 and 2 respectively
+
+**Expected outcome:** The created entities should appear synchronously in both clients.
+
+_With **Avatar** Plugin loaded_: The motion of the controlled avatar is displayed synchronously in the other client.
+
+_With **Persistence** Plugin loaded_: The scene state displayed in Client 3 should be the same as still visible in Client 3 from before the server restart.
+
+_With **both** plugins loaded_ : Client 1 and 2 should display the same scene state as during their log off (i.e. same position and orientation of avatars)
+
 
 ### Test 3
 
