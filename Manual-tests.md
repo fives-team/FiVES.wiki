@@ -68,7 +68,7 @@ _With **both** plugins loaded_ : Client 1 and 2 should display the same scene st
 **Steps:**
 
 1. Start the server
-2. Open the build directory for the NativeClient project ([root]/Misc/NativeClient/bin/<platform>/)
+2. Open the build directory for the NativeClient project ([root]/Misc/NativeClient/bin/[platform]/)
 3. Edit the NativeClient.exe.config: set EnableRotation and EnableMovement to true
 4. Start the NativeClient.exe
 5. Edit the NativeClient.exe.config: set EnableRotation and EnableMovement to false
