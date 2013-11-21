@@ -46,13 +46,12 @@ _Additional steps with **Avatar** Plugin loaded_:
 
 _Additional steps with **Persistence** Plugin loaded_:
 
-9. Close browser instances of user 1 and 2
-10. Stop and restart the server
-11. Open a new browser window and log in as user 3
+9. Stop and restart the server
+10. Open a new browser window and log in as user 3
 
 _Additional steps with **both** plugins loaded_ :
 
-12. Open 2 browser windows and log in as user 1 and 2 respectively
+11. Open 2 browser windows and log in as user 1 and 2 respectively
 
 **Expected outcome:** The created entities should appear synchronously in both clients.
 
@@ -60,7 +59,7 @@ _With **Avatar** Plugin loaded_: The motion of the controlled avatar is displaye
 
 _With **Persistence** Plugin loaded_: The scene state displayed in Client 3 should be the same as still visible in Client 3 from before the server restart.
 
-_With **both** plugins loaded_ : Client 1 and 2 should display the same scene state as during their log off (i.e. same position and orientation of avatars)
+_With **both** plugins loaded_ : Client 1 and 2 should display the same scene state as during their log off (i.e. same position and orientation of avatars as still visible in the old browser instances for client 1 and 2)
 
 
 ### Test 3
