@@ -80,11 +80,11 @@ _With **both** plugins loaded_ : Client 1 and 2 should display the same scene st
 
 **Steps:**
 
-1. Build FIVES on two machines in Debug mode to ensure that [root]/Binaries/Debug is created.
+1. Build FIVES on two machines in Debug mode to ensure that `[root]/Binaries/Debug` is created.
 2. Configure two machines as following:
-2.1. On both machines in the [root]/Binaries/Debug/scalabilitySyncClient.json change host to hostname or IP address of the first machine.
-2.2. On the first mahcine in the [root]/Binaries/Debug/Scalability.dll.config set IsSyncRelay parameter to true.
-2.3. On the second mahcine in the [root]/Binaries/Debug/Scalability.dll.config set IsSyncRelay parameter to false.
+2.1. On both machines in the `[root]/Binaries/Debug/scalabilitySyncClient.json` change host to hostname or IP address of the first machine.
+2.2. On the first mahcine in the `[root]/Binaries/Debug/Scalability.dll.config` set `IsSyncRelay` parameter to `true`.
+2.3. On the second mahcine in the `[root]/Binaries/Debug/Scalability.dll.config` set `IsSyncRelay` parameter to `false`.
 3. Start server on the first machine and wait until it's fully loaded (shows message "The server is up and running...").
 4. Start server on the second machine.
 5. Start two Web clients on both machines and connect to the localhost server as users "1" and "2" respectively.
