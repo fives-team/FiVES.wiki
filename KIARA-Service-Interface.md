@@ -60,13 +60,6 @@ void updateOrientation(string sessionID, string guid, Quat orientation, int time
 void createEntityAt(float x, float y, float z);
 </pre>
 
-### Service _mesh_
-
-<pre>
-// Registers a `callback` that will be invoked on changes to visibility of entity with a given `guid`.
-void notifyAboutVisibilityUpdates(string guid, Action<bool> callback);
-</pre>
-
 ### Service _motion_
 
 <pre>
@@ -98,7 +91,7 @@ void notifyAboutNewObjects(string sessionKey, Action<bool> callback);
 void notifyAboutRemovedObjects(string sessionKey, Action<bool> callback);
 
 // Registers a `callback` that will be invoked when entities have changed
-private void NotifyAboutObjectUpdates(string sessionKey, Action< List<ClientManager.ClientUpdateQueue.UpdateInfo>> callback)
+void notifyAboutObjectUpdates(string sessionKey, Action<List<ClientManager.ClientUpdateQueue.UpdateInfo>> callback)
 </pre>
 
 ### Service _avatar_
