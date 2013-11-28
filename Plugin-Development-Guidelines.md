@@ -1,6 +1,6 @@
 A plugin is written as a C# library that implements FiVES _IPluginInitializer_ Interface:
 
-```
+```c#
 public interface IPluginInitializer
 {
     /// The name of the plugin.
