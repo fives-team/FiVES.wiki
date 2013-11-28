@@ -1,29 +1,29 @@
 A plugin is written as a C# library that implements FiVES _IPluginInitializer_ Interface:
 
 <pre>
-    public interface IPluginInitializer
-    {
-        /// <summary>
-        /// The name of the plugin.
-        /// </summary>
-        string Name { get; }
+public interface IPluginInitializer
+{
+    /// <summary>
+    /// The name of the plugin.
+    /// </summary>
+    string Name { get; }
 
-        /// <summary>
-        /// List of names of the plugins that this plugin depends on.
-        /// </summary>
-        List<string> PluginDependencies { get; }
+    /// <summary>
+    /// List of names of the plugins that this plugin depends on.
+    /// </summary>
+    List<string> PluginDependencies { get; }
 
-        /// <summary>
-        /// List of names of the components that this plugin depends on.
-        /// </summary>
-        List<string> ComponentDependencies { get; }
+    /// <summary>
+    /// List of names of the components that this plugin depends on.
+    /// </summary>
+    List<string> ComponentDependencies { get; }
 
-        /// <summary>
-        /// Initializes the plugin. This method will be called by the plugin manager when all dependency plugins have
-        /// been loaded.
-        /// </summary>
-        void Initialize();
-    }
+    /// <summary>
+    /// Initializes the plugin. This method will be called by the plugin manager when all dependency plugins have
+    /// been loaded.
+    /// </summary>
+    void Initialize();
+}
 </pre>
 
 Note that there is no protection or detection of circular dependencies of the plugins. It is up to the
