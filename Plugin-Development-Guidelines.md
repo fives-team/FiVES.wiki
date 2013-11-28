@@ -13,7 +13,7 @@ public interface IPluginInitializer
     List<string> ComponentDependencies { get; }
 
     /// Initializes the plugin. This method will be called by the plugin manager when all dependency plugins have
-    //// been satisfied.
+    /// been satisfied.
     void Initialize();
 }
 ```
