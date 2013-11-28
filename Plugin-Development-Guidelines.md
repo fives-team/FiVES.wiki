@@ -1,6 +1,6 @@
 A plugin is written as a C# library that implements FiVES _IPluginInitializer_ Interface:
 
-<pre>
+```
 public interface IPluginInitializer
 {
     /// The name of the plugin.
@@ -15,7 +15,7 @@ public interface IPluginInitializer
     /// Initializes the plugin. This method will be called by the plugin manager when all dependency plugins have been loaded.
     void Initialize();
 }
-</pre>
+```
 
 Note that there is no protection or detection of circular dependencies of the plugins. It is up to the
 developers to ensure that there are no such dependencies. If such a dependency loop is present, none of these plugins will be initialized. Similarly, if a plugin depends on another plugin that is never initialized or loaded, the first plugin will never be initialized either
