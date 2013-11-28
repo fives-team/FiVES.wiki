@@ -9,12 +9,12 @@ public interface IPluginInitializer
     string Name { get; }
 
     /// <summary>
-    /// List of names of the plugins that this plugin depends on.
+    /// List of names of the plugins on whose functionality (classes) this plugin depends on.
     /// </summary>
     List<string> PluginDependencies { get; }
 
     /// <summary>
-    /// List of names of the components that this plugin depends on.
+    /// List of names of the components that this plugin accesses.
     /// </summary>
     List<string> ComponentDependencies { get; }
 
@@ -49,10 +49,10 @@ developers to ensure that there are no such dependencies. If such a dependency l
         1. Click OK
 3. Add a references to the PluginManager, and optionally DomainModel, Collections and Math projects.
 3. Create a class implementing `IPluginInitializer` (documented above):
-    1. Property `Name` should return a **unique plugin name**
-    2. Property `PluginDependencies` should return a list of other plugin names whose functionality (classes) new plugin uses
-    3. Property `ComponentDependencies` should return a list of components on new plugin accesses
-    4. Method `Initialize` which will be called when all dependencies are satisfied. Note that plugin may also be initialized after the server is started
+    1. Property `Name` should return a **unique plugin name**.
+    2. Property `PluginDependencies` should return a list of other plugin names whose functionality (classes) new plugin uses.
+    3. Property `ComponentDependencies` should return a list of components on new plugin accesses.
+    4. Method `Initialize` which will be called when all dependencies are satisfied. Note that plugin may also be initialized after the server is started.
 
 ### General guidelines
 
