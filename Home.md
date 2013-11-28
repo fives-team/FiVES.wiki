@@ -40,23 +40,7 @@ During the startup, FiVES automatically loads all plugins that are contained in 
 
 ### Writing Plugins
 
-A plugin is written as a C# library that implements FiVES _IPluginInitializer_ Interface:
-<pre>
-    public interface IPluginInitializer
-    {
-        string GetName();
-        List<string> GetDependencies();
-        void Initialize();
-    }
-</pre>
-
-With the following methods:
-* GetName: Should return name of the Plugin.
-* GetDependencies: Should return a list of all names of plugins that this plugin depends on.
-* Initialize: Should be used to initialize the plugin. When this function is called all other dependent plugins will be already initialized.
-
-Note that there is no protection or detection of circular dependencies of the plugins. It is up to the
-developers to ensure that there are no such dependencies. If such a dependency loop is present, none of these plugins will be initialized. Similarly, if a plugin depends on another plugin that is never initialized or loaded, the first plugin will never be initialized either
+See [[Plugin Guidelines]]
 
 ### Defining new Components
 
