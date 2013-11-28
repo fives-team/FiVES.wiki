@@ -1,3 +1,34 @@
+A plugin is written as a C# library that implements FiVES _IPluginInitializer_ Interface:
+
+<pre>
+    public interface IPluginInitializer
+    {
+        /// <summary>
+        /// The name of the plugin.
+        /// </summary>
+        string Name { get; }
+
+        /// <summary>
+        /// List of names of the plugins that this plugin depends on.
+        /// </summary>
+        List<string> PluginDependencies { get; }
+
+        /// <summary>
+        /// List of names of the components that this plugin depends on.
+        /// </summary>
+        List<string> ComponentDependencies { get; }
+
+        /// <summary>
+        /// Initializes the plugin. This method will be called by the plugin manager when all dependency plugins have
+        /// been loaded.
+        /// </summary>
+        void Initialize();
+    }
+</pre>
+
+Note that there is no protection or detection of circular dependencies of the plugins. It is up to the
+developers to ensure that there are no such dependencies. If such a dependency loop is present, none of these plugins will be initialized. Similarly, if a plugin depends on another plugin that is never initialized or loaded, the first plugin will never be initialized either
+
 ### Creating new plugin
 
 1. Create a Visual Studio project in the folder `<root>/Plugins/<plugin-name>`.
@@ -16,7 +47,8 @@
         1. Set Configuration to `All Configurations`
         1. Set `Output path` to `..\..\Binaries\$(Configuration}`
         1. Click OK
-3. Create a class implementing `IPluginInitializer`:
+3. Add a references to the PluginManager, and optionally DomainModel, Collections and Math projects.
+3. Create a class implementing `IPluginInitializer` (documented above):
     1. Property `Name` should return a **unique plugin name**
     2. Property `PluginDependencies` should return a list of other plugin names whose functionality (classes) new plugin uses
     3. Property `ComponentDependencies` should return a list of components on new plugin accesses
@@ -24,7 +56,7 @@
 
 ### General guidelines
 
-1. Test that your plugin does not conflict with other existing plugins. In particular check that there are no circular dependencies.
+1. Test that your plugin does not conflict with other existing plugins.
 2. Test that your plugin works in a distributed scenario (with Scalability plugin).
 3. Consider that public classes in your plugin may be accessed from different threads. Implement locks where necessary.
 5. For optional dependencies, please use `PluginManager.AddPluginLoadedHandler`.
