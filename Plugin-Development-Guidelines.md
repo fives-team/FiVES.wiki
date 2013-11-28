@@ -12,7 +12,8 @@ public interface IPluginInitializer
     /// List of names of the components that this plugin accesses.
     List<string> ComponentDependencies { get; }
 
-    /// Initializes the plugin. This method will be called by the plugin manager when all dependency plugins have been loaded.
+    /// Initializes the plugin. This method will be called by the plugin manager when all dependency plugins have
+    //// been satisfied.
     void Initialize();
 }
 ```
