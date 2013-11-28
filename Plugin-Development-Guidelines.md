@@ -3,25 +3,16 @@ A plugin is written as a C# library that implements FiVES _IPluginInitializer_ I
 <pre>
 public interface IPluginInitializer
 {
-    /// <summary>
     /// The name of the plugin.
-    /// </summary>
     string Name { get; }
 
-    /// <summary>
     /// List of names of the plugins on whose functionality (classes) this plugin depends on.
-    /// </summary>
     List<string> PluginDependencies { get; }
 
-    /// <summary>
     /// List of names of the components that this plugin accesses.
-    /// </summary>
     List<string> ComponentDependencies { get; }
 
-    /// <summary>
-    /// Initializes the plugin. This method will be called by the plugin manager when all dependency plugins have
-    /// been loaded.
-    /// </summary>
+    /// Initializes the plugin. This method will be called by the plugin manager when all dependency plugins have been loaded.
     void Initialize();
 }
 </pre>
