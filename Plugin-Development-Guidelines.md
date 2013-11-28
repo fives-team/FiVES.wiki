@@ -23,7 +23,7 @@ developers to ensure that there are no such dependencies. If such a dependency l
 ### Creating new plugin
 
 1. Create a Visual Studio project in the folder `<root>/Plugins/<plugin-name>`.
-2. Set its output directory to `<root>/Binaries/<configuration>`, where `<configuration>` is `Debug` and `Release` for Debug and Release target respectively:
+2. Set its output directory to `<root>/Binaries/<configuration>`:
     1. In Visual Studio
         1. Open project properties
         1. Select Build on the left
