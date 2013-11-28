@@ -43,7 +43,7 @@ developers to ensure that there are no such dependencies. If such a dependency l
     1. Property `Name` should return a **unique plugin name**.
     2. Property `PluginDependencies` should return a list of other plugin names whose functionality (classes) new plugin uses.
     3. Property `ComponentDependencies` should return a list of components on new plugin accesses.
-    4. Method `Initialize` which will be called when all dependencies are satisfied. Note that plugin may also be initialized after the server is started.
+    4. Method `Initialize` which will be called when all dependencies are satisfied. Note that plugin may also be initialized after the server is started, e.g. when a component dependency is satisfied by a plugin on a different server or a plugin dependency is satisfied using `PluginManager.LoadPlugin` method.
 
 ### General guidelines
 
