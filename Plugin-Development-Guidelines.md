@@ -48,9 +48,11 @@ developers to ensure that there are no such dependencies. If such a dependency l
 
 ### General guidelines
 
-1. Test that your plugin does not conflict with other existing plugins.
-2. Test that your plugin works in a distributed scenario (with Scalability plugin).
-3. Consider that public classes in your plugin may be accessed from different threads. Implement locks where necessary.
-5. For optional dependencies, please use `PluginManager.AddPluginLoadedHandler`.
-4. Write unit-tests to test functionality provided by your plugin.
-6. Document public classes and methods in your plugin.
+1. Register new component definitions in the `Initialize` method.
+2. Initialize static members of public classes in the `Initialize` method (`SomeClass.Instance = new SomeClass()`), rather than inline initialization (~~`public static SomeClass Instance = new SomeClass();`~~). Then any errors in the constructor will be correctly reported as part of the plugin initialization, rather than some other plugin that will use this property.
+3. For optional dependencies, please use `PluginManager.AddPluginLoadedHandler`.
+4. Test that your plugin does not conflict with other existing plugins.
+5. Test that your plugin works in a distributed scenario (with Scalability plugin).
+6. Consider that public classes in your plugin may be accessed from different threads. Implement locks where necessary.
+7. Write unit-tests to test functionality provided by your plugin.
+8. Document public classes and methods in your plugin.
