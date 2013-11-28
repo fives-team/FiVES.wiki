@@ -7,6 +7,7 @@ Welcome to the FiVES wiki! In the following, you will find an overview of main c
 
 **Development Guidelines:**
 * [[Manual Tests]]
+* [[Plugin Guidelines]]
 
 ## World Representation
 
