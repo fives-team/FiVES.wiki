@@ -7,7 +7,7 @@ Welcome to the FiVES wiki! In the following, you will find an overview of main c
 
 **Development Guidelines:**
 * [[Manual Tests]]
-* [[Plugin Guidelines]]
+* [[Plugin Development Guidelines]]
 
 ## World Representation
 
@@ -40,7 +40,7 @@ During the startup, FiVES automatically loads all plugins that are contained in 
 
 ### Writing Plugins
 
-See [[Plugin Guidelines]]
+See [[Plugin Development Guidelines]].
 
 ### Defining new Components
 
