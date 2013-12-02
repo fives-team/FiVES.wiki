@@ -39,8 +39,9 @@ developers to ensure that there are no such dependencies. If such a dependency l
         1. Set Configuration to `All Configurations`
         1. Set `Output path` to `..\..\Binaries\$(Configuration}`
         1. Click OK
-3. Add references to the PluginManager, and optionally DomainModel, Collections and Math projects.
-3. Create a class implementing `IPluginInitializer` (documented above):
+3. Set the default namespace for the plugin to `<plugin-name>Plugin`, e.g. `ConsolePlugin`.
+4. Add references to the PluginManager, and optionally DomainModel, Collections and Math projects.
+5. Create a class implementing `IPluginInitializer` (documented above):
     1. Property `Name` should return a **unique plugin name**.
     2. Property `PluginDependencies` should return a list of other plugin names whose functionality (classes) new plugin uses.
     3. Property `ComponentDependencies` should return a list of components on new plugin accesses.
