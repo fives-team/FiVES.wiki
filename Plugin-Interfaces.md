@@ -4,7 +4,7 @@ This is a collection of interfaces for various plugins
 
 Provides an interface for other plugins to add new commands, e.g.
 
-```
+```c#
 public void StopApp(string commandLine) {
   // ...
 }
@@ -14,7 +14,7 @@ Terminal.Instance.RegisterCommand("quit", "Terminates the application", false, S
 
 Here is the signature for the `Terminal.RegisterCommand` method:
 
-```
+```c#
 public void RegisterCommand(string name, string helpText, bool caseSensitive, 
                             Action<string> handler, List<string> aliases = null);
 ```
