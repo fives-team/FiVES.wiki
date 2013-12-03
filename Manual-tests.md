@@ -66,13 +66,14 @@ _With **both** plugins loaded_ : Client 1 and 2 should display the same scene st
 
 **Steps:**
 
-1. Start the server
-2. Open the build directory for the NativeClient project ([root]/Binaries/[platform]/)
-3. Edit the NativeClient.exe.config: set EnableRotation and EnableMovement to true
-4. Start the NativeClient.exe
-5. Edit the NativeClient.exe.config: set EnableRotation and EnableMovement to false
-6. Start the NativeClient.exe
-7. Close first instance of the NativeClient.exe
+1. Run `FirstShouldSetupDatabase` test in `Persistance` plugin (to clean up any entities remaining from previous tests)
+2. Start the server
+3. Open the build directory for the NativeClient project ([root]/Binaries/[platform]/)
+4. Edit the NativeClient.exe.config: set EnableRotation and EnableMovement to true
+5. Start the NativeClient.exe
+6. Edit the NativeClient.exe.config: set EnableRotation and EnableMovement to false
+7. Start the NativeClient.exe
+8. Close first instance of the NativeClient.exe
 
 **Expected outcome**: After starting both instances - both console windows should continuously log modifications to  orientation and location attributes, after closing first instance - no events should be logged in the second instance console window.
 
