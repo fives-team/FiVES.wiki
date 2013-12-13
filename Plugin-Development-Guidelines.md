@@ -24,7 +24,7 @@ developers to ensure that there are no such dependencies. If such a dependency l
 ### Creating new plugin
 
 1. Create a new project of type Class Library in the folder `<root>/Plugins/<plugin-name>`.
-2. Make sure target framework is .NET 4.0
+2. Make sure target .NET framework is 4.0
 2. Set its output directory to `<root>/Binaries/<configuration>`:
     1. In Visual Studio
         1. Open project properties
