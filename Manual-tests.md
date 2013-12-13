@@ -44,12 +44,12 @@ _Additional steps with **Avatar** Plugin loaded_:
 7. Move around in Client 1 using W, A, S, D control
 8. Move around in Client 2 using W, A, S, D control
 
-_Additional steps with **Persistence** Plugin loaded_:
+_Additional steps with **Persistence** Plugin loaded_ (ignore):
 
 9. Stop and restart the server
 10. Open a new browser window and log in as user 3
 
-_Additional steps with **both** plugins loaded_ :
+_Additional steps with **both** plugins loaded_ (ignore):
 
 11. Open 2 browser windows and log in as user 1 and 2 respectively
 
