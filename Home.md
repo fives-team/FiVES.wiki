@@ -4,6 +4,7 @@ Welcome to the FiVES wiki! In the following, you will find an overview of main c
 
 * [[FiVES Architecture]]
 * [[Web Client]]
+* [[KIARA-Service-Interface]]
 
 **Development Guidelines:**
 * [[Manual Tests]]
