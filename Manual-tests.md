@@ -77,7 +77,7 @@ _With **both** plugins loaded_ : Client 1 and 2 should display the same scene st
 
 **Expected outcome**: After starting both instances - both console windows should continuously log modifications to  orientation and location attributes, after closing first instance - no events should be logged in the second instance console window.
 
-### Test 4 (takes too long, ignore if you are sure that your changes do no affect Scalability plugin)
+### Test 4 (takes a lot of time to set up, ignore if you are sure that your changes do no affect Scalability plugin)
 
 **Steps:**
 
