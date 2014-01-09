@@ -93,3 +93,21 @@ _With **both** plugins loaded_ : Client 1 and 2 should display the same scene st
 7. Try moving around using WASD keys on both clients.
 
 **Expected outcome:** Clients should see each other's movement.
+
+### Test 5 (Keyframe animations)
+
+#### Test 5.1
+1. Login to the webclient with Avatar and KeyframeAnimation plugin loaded
+2. Move around with Natalie
+
+**Expected Outcome:** Natalie should be playing walking animation while in motion and no animation when stationary
+
+#### Test 5.2
+1. Login to the webclient with Avatar and KeyframeAnimation plugin loaded
+2. Open the browser console and enter the following code:
+    `var avatarEntity  = FIVES.Models.EntityRegistry.getEntity(FIVES.AvatarEntityGuid);`
+    `FIVES.Communication.FivesCommunicator.startServersideAnimation(FIVES.AvatarEntityGuid, "walk",`
+    `    avatarEntity.xml3dView.xflowAnimations.walk.startKey,`
+    `    avatarEntity.xml3dView.xflowAnimations.walk.endKey, -1, 1);`
+
+** Expected Outcome:** Natalie should be playing an infinitely looped walking animation
