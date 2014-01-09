@@ -107,7 +107,26 @@ _With **both** plugins loaded_ : Client 1 and 2 should display the same scene st
 2. Open the browser console and enter the following code:
     `var avatarEntity  = FIVES.Models.EntityRegistry.getEntity(FIVES.AvatarEntityGuid);`
     `FIVES.Communication.FivesCommunicator.startServersideAnimation(FIVES.AvatarEntityGuid, "walk",`
-    `    avatarEntity.xml3dView.xflowAnimations.walk.startKey,`
-    `    avatarEntity.xml3dView.xflowAnimations.walk.endKey, -1, 1);`
+    `    avatarEntity.xml3dView.xflowAnimations.walk.startKey,
+         avatarEntity.xml3dView.xflowAnimations.walk.endKey, -1, 1);`
 
-** Expected Outcome:** Natalie should be playing an infinitely looped walking animation
+**Expected Outcome:** Natalie should be playing an infinitely looped walking animation
+
+#### Test 5.3
+1. Login to the webclient with Avatar and KeyframeAnimation plugin loaded
+2. Open the browser console and enter the following code:
+    `var avatarEntity  = FIVES.Models.EntityRegistry.getEntity(FIVES.AvatarEntityGuid);`
+    `FIVES.Communication.FivesCommunicator.startServersideAnimation(FIVES.AvatarEntityGuid, "walk",`
+    `    avatarEntity.xml3dView.xflowAnimations.walk.startKey,
+         avatarEntity.xml3dView.xflowAnimations.walk.endKey, -1, 1);`
+
+3. Enter the following code:
+
+    `FIVES.Communication.FivesCommunicator.startServersideAnimation(FIVES.AvatarEntityGuid, "walk",`
+    `    avatarEntity.xml3dView.xflowAnimations.walk.startKey,
+         avatarEntity.xml3dView.xflowAnimations.walk.endKey, 1, 4);`
+
+**Expected Outcome:** Natalie should be playing a looped walking animation that is replaced by a walking animation with 4 times the speed after the second line of code. The second walking animation should stop after the first cycle.
+
+#### Test 5.4
+_Repeat tests 5.1 - 5.3 using the client method `startClientsideAnimation` instead of `startServersideAnimation` . Outcome should be the same for all 3 tests._
