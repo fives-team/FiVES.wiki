@@ -130,3 +130,9 @@ _With **both** plugins loaded_ : Client 1 and 2 should display the same scene st
 
 #### Test 5.4
 _Repeat tests 5.1 - 5.3 using the client method `startClientsideAnimation` instead of `startServersideAnimation` . Outcome should be the same for all 3 tests._
+
+#### Test 5.5
+ 1. Start two browser client instances
+ 2. Login with different user names
+ 3. Walk around with Natalie in one of the clients
+ 4. Animation should be playing in both clients simultaneously
