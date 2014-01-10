@@ -34,7 +34,7 @@ It is easier to read such format one doesn't need to search for the beginning of
 
 Example:
 
-```
+```c#
 void MyFuncWithTooManyParameters(int intParam, bool boolParam,
                                  float floatParam, string stringParam);
 ```
@@ -45,7 +45,7 @@ It is hard to keep in mind more than 4 parameter names and types and their relat
 
 Example:
 
-```
+```c#
 struct AnimationParams {
     public float StartFrame;
     public float EndFrame;
