@@ -28,4 +28,36 @@ internal string MyInternalField;
 private string myPrivateField; // camelCase!
 ```
 
+**When breaking method signatures over multiple lines, position first argument in each line on the same column as the first line.**
+
+It is easier to read such format one doesn't need to search for the beginning of the arguments on the next line.
+
+Example:
+
+```
+void MyFuncWithTooManyParameters(int intParam, bool boolParam,
+                                 float floatParam, string stringParam);
+```
+
+**Keep number of arguments for a function under 4. If more functions are necessary, please use a dedicated struct.**
+
+It is hard to keep in mind more than 4 parameter names and types and their relative order. 
+
+Example:
+
+```
+struct AnimationParams {
+    public float StartFrame;
+    public float EndFrame;
+    public int Cycles;
+    public float Speed;
+}
+
+public KeyframeAnimation(string name, AnimationParams params) { ... }
+
+// Usage example
+var myAnimParams = new AnimationParams { StartFrame = 1f, EndFrame = 2f, Cycles = 20, Speed = 1f };
+new KeyframeAnimation("myAnim", myAnimParams);
+```
+
 # JavaScript guidelines
