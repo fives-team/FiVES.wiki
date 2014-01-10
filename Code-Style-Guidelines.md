@@ -36,8 +36,7 @@ Example:
 
 ```c#
 void MyFuncWithAVeryLongSignature(int intParamWithLongName, bool boolParamWithLongName,
-                                  float floatParamWithLongName,
-                                  string stringParamWithLongName)
+                                  float floatParamWithLongName, string stringParamWithLongName)
 {
     ...
 }
