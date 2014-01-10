@@ -49,7 +49,8 @@ It is hard to keep in mind more than 4 parameter names and types and their relat
 Example:
 
 ```c#
-struct AnimationParams {
+struct AnimationParams
+{
     public float StartFrame;
     public float EndFrame;
     public int Cycles;
