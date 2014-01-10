@@ -30,7 +30,7 @@ private string myPrivateField; // camelCase!
 
 **When breaking method signatures over multiple lines, position first argument in each line on the same column as the first line.**
 
-It is easier to read such format one doesn't need to search for the beginning of the arguments on the next line.
+It is easier to read such format as one doesn't need to search for the beginning of the argument list on the next line.
 
 Example:
 
