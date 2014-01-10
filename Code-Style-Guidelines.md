@@ -49,7 +49,7 @@ It is hard to keep in mind more than 4 parameter names and types and their relat
 Example:
 
 ```c#
-struct AnimationParams
+struct AnimationProps
 {
     public float StartFrame;
     public float EndFrame;
@@ -57,11 +57,11 @@ struct AnimationParams
     public float Speed;
 }
 
-public KeyframeAnimation(string name, AnimationParams params) { ... }
+public KeyframeAnimation(string name, AnimationProps props) { ... }
 
 // Usage example
-var myAnimParams = new AnimationParams { StartFrame = 1f, EndFrame = 2f, Cycles = 20, Speed = 1f };
-new KeyframeAnimation("myAnim", myAnimParams);
+var myAnimProps= new AnimationProps{ StartFrame = 1f, EndFrame = 2f, Cycles = 20, Speed = 1f };
+new KeyframeAnimation("myAnim", myAnimProps);
 ```
 
 # JavaScript guidelines
