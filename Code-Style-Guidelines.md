@@ -35,7 +35,7 @@ It is easier to read such format as one doesn't need to search for the beginning
 Example:
 
 ```c#
-void MyFuncWithTooManyParameters(int intParam, bool boolParam,
+void MyFuncWithAVeryLongSignaure(int intParam, bool boolParam,
                                  float floatParam, string stringParam);
 ```
 
