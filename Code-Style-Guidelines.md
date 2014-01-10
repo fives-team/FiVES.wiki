@@ -35,8 +35,9 @@ It is easier to read such format as one doesn't need to search for the beginning
 Example:
 
 ```c#
-void MyFuncWithAVeryLongSignaure(int intParam, bool boolParam,
-                                 float floatParam, string stringParam);
+void MyFuncWithAVeryLongSignature(int intParamWithLongName, bool boolParamWithLongName,
+                                  float floatParamWithLongName,
+                                  string stringParamWithLongName);
 ```
 
 **Keep number of arguments for a function under 4. If more functions are necessary, please use a dedicated struct.**
