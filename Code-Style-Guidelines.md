@@ -37,7 +37,10 @@ Example:
 ```c#
 void MyFuncWithAVeryLongSignature(int intParamWithLongName, bool boolParamWithLongName,
                                   float floatParamWithLongName,
-                                  string stringParamWithLongName);
+                                  string stringParamWithLongName)
+{
+    ...
+}
 ```
 
 **Keep number of arguments for a function under 4. If more functions are necessary, please use a dedicated struct.**
