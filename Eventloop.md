@@ -14,7 +14,7 @@ N/A
 
 ### Events
 
-* **EventLoop.Instance.TickFired:** Fired ever _x_ milliseconds. _x_ can be set to an arbitrary value via the Plugin's config file
+* **EventLoop.Instance.TickFired:** Fired every _x_ milliseconds. _x_ can be set to an arbitrary value via the Plugin's config file
 
 ### Static Functions
 N/A
