@@ -15,6 +15,14 @@ _Enter a short description of what the intended use of the plugin is_
 
 ## API
 
+### Components
+**Component 1** :
+* _Attribute 1_
+* ...
+
+**Component 2** : 
+* ...
+
 ### Events
 
 * **Event 1**: _Enter description of event 1 here_
