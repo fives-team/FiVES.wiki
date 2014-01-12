@@ -17,7 +17,7 @@ _Enter a short description of what the intended use of the plugin is_
 
 ### Events
 
-* *Event 1*: _Enter description of event 1 here_
+* **Event 1**: _Enter description of event 1 here_
 
 ### Static Functions
 <pre>
@@ -25,7 +25,7 @@ _Enter a short description of what the intended use of the plugin is_
   public static T API_function_2 (signature)
 </pre>
 
-* *API_function_1* : _Enter description of API function 1 here_
+* **API_function_1** : _Enter description of API function 1 here_
 * ...
 
 ## Service Interface
@@ -34,5 +34,5 @@ _Enter a short description of what the intended use of the plugin is_
   service.function_2 (signature)
 </pre>
 
-* *service.function_1* : _Enter description of service function 1 here_
+* **service.function_1** : _Enter description of service function 1 here_
 * ...
