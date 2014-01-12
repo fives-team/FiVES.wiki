@@ -10,6 +10,13 @@ Welcome to the FiVES wiki! In the following, you will find an overview of main c
 * [[Manual Tests]]
 * [[Plugin Development Guidelines]]
 * [[Code Style Guidelines]]
+* [[Plugin Documentation Template]]
+
+**Plugin Documentation**
+* [[EventLoop]]
+* [[KeyframeAnimation]]
+* [[Motion]]
+* [[StaticScenery]]
 
 ## World Representation
 
