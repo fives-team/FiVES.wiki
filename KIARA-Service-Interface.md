@@ -43,13 +43,13 @@ bool[] implements(string[] services);
 ### Service _location_
 
 ```
-// Updates `position` of an entity with a given `guid` by a client that registered with 'sessionID'. Unix `timestamp` should represent a point in
+// Updates `position` of an entity with a given `guid`. Unix `timestamp` should represent a point in
 // time when this position was valid.
-void updatePosition(string sessionID, string guid, Vector position, int timestamp);
+void updatePosition(string guid, Vector position, int timestamp);
 
-// Updates `orientation` of an entity with a given `guid` by a client that registered with 'sessionID'. Unix `timestamp` should represent a point in
+// Updates `orientation` of an entity with a given `guid`. Unix `timestamp` should represent a point in
 // time when this orientation was valid.
-void updateOrientation(string sessionID, string guid, Quat orientation, int timestamp);
+void updateOrientation(string guid, Quat orientation, int timestamp);
 
 ```
 
@@ -71,11 +71,11 @@ void update(string guid, Vector velocity, Quat rotVelocity, int timestamp);
 ### Service _auth_
 
 ```
-// Attempts to authenticate the user with `login` and `password` on the server. Returned value is a session key. This
-// will extend the set of services provided by the server and change results of the `kiara.implements` function.
-// Currently, only `auth.login` and `kiara.implements` are available to the user prior to a successful authentication,
-// but other functions may be added later.
-string login(string login, string password);
+// Attempts to authenticate the user with `login` and `password` on the server. Returned value is a true if 
+// authentication was successful or false otherwise. This will extend the set of services provided by the server and
+// change results of the `kiara.implements` function. Currently, only `auth.login` and `kiara.implements` are available
+// to the user prior to a successful authentication, but other functions may be added later.
+bool login(string login, string password);
 ```
 
 ### Service _objectsync_
@@ -85,35 +85,35 @@ string login(string login, string password);
 EntityInfo[] listObjects();
 
 // Registers a `callback` that will be invoked when new entities are created in the world.
-void notifyAboutNewObjects(string sessionKey, Action<bool> callback);
+void notifyAboutNewObjects(Action<bool> callback);
 
 // Registers a `callback` that will be invoked when new entities are removed from the world.
-void notifyAboutRemovedObjects(string sessionKey, Action<bool> callback);
+void notifyAboutRemovedObjects(Action<bool> callback);
 
 // Registers a `callback` that will be invoked when entities have changed
-void notifyAboutObjectUpdates(string sessionKey, Action<List<ClientManager.ClientUpdateQueue.UpdateInfo>> callback)
+void notifyAboutObjectUpdates(Action<List<ClientManager.ClientUpdateQueue.UpdateInfo>> callback)
 ```
 
 ### Service _avatar_
 
 ```
 // Lets a connected client query the guid of the entity that was created for the avatar
-string setAvatarEntityGuid(string sessionKey);
+string getAvatarEntityGuid();
 
 // Changes the appearance of the avatar by replacing the `meshURI` and `scale` in respective entity.
-void changeAppearance(string sessionKey, string meshURI, Vector scale);
+void changeAppearance(string meshURI, Vector scale);
 
 // Initiates a motion of the avatar entity with the specified velocity
-void startAvatarMotionInDirection(string sessionKey, Vector velocity);
+void startAvatarMotionInDirection(Vector velocity);
 
 // Sets the move speed of a forward- or backward motion (positive amount for forward, negative for backward)
-void setForwardBackwardMotion(string sessionKey, float amount);
+void setForwardBackwardMotion(float amount);
 
 // Sets the move speed of a left- or right motion
-void setLeftRightMotion(string sessionKey, float amount);
+void setLeftRightMotion(float amount);
 
 // Initiates a spin of the avatar around a provided axis
-void setAvatarSpinAroundAxis(string sessionKey, Vector axis, float angle);
+void setAvatarSpinAroundAxis(Vector axis, float angle);
 ```
 
 ## Client functions (to be called by server)
