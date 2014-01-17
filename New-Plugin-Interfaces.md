@@ -207,7 +207,7 @@ namespace FIVES_NewPlugins
     // Plug-in depedencies: ClientManager.
     // Component dependencies: none.
 
-    // No public API.
+    // No plug-in API.
 
     #endregion
 
@@ -216,7 +216,7 @@ namespace FIVES_NewPlugins
     // Plug-in depedencies: ClientManager, EventLoop.
     // Component dependencies: none.
 
-    // No public API.
+    // No plug-in API.
 
     #endregion
 
@@ -256,26 +256,125 @@ namespace FIVES_NewPlugins
     // Plug-in depedencies: EventLoop.
     // Component dependencies: none.
 
-    // No public API.
+    // No plug-in API.
 
     #endregion
 
     #region TODO: Physics
     #endregion
 
-    #region TODO: Editing
+    #region Authoring (former Editing)
+
+    // Plug-in depedencies: ClientManager.
+    // Component dependencies: none.
+
+    // No public API.
+
     #endregion
 
-    #region TODO: Scripting
+    #region Scripting
+
+    // Plug-in depedencies: none.
+    // Component dependencies: none.
+
+    // Represent a scripting context.
+    public interface IJSContext
+    {
+        // Executes a script. Computed value is converted to a C# object and returned.
+        object Execute(string script);
+    }
+
+    public class JSContextEventArgs : EventArgs
+    {
+        public JSContextEventArgs(IJSContext context)
+        {
+            Context = context;
+        }
+
+        public IJSContext Context { get; private set; }
+    }
+
+    // Interface to allow modifying scripting environment for the server scripts.
+    public interface IScripting
+    {
+        // Registers a new global object available to the server scripts.
+        void RegisterGlobalObject(string name, object nativeObject);
+
+        // Event is invoked when a new context is created for an entity with server script. Script will already contain
+        // all configured global objects. This can be used to perform advanced context initialization.
+        event EventHandler<JSContextEventArgs> CreatedContext;
+    }
+
+    public static class Scripting
+    {
+        public static IScripting Instance;
+    }
+    
     #endregion
 
-    #region TODO: Persistence
+    #region Persistence
+
+    // Plug-in depedencies: none.
+    // Component dependencies: none.
+
+    // Collection which allows to provide and access custom data which must be persisted.
+    public interface ICustomDataCollection
+    {
+        object this[string key] { get; set; }
+    }
+
+    public static class Persistence
+    {
+        public static ICustomDataCollection CustomData;
+    }
+
     #endregion
 
-    #region TODO: Scalability
+    #region Scalability
+
+    // Plug-in depedencies: KIARA.
+    // Component dependencies: none.
+
+    // No plug-in API.
+
     #endregion
 
-    #region TODO: Terminal
+    #region Terminal
+
+    // Plug-in depedencies: none.
+    // Component dependencies: none.
+
+    public interface ICommandInfo
+    {
+        string ShortHelp { get; }
+        string LongHelp { get; }
+        bool Interactive { get; }
+        Action<string> Handler { get; }
+        IEnumerable<string> Aliases { get; }
+    }
+
+    public interface ITerminal
+    {
+        // Use these methods instead of the Console.Write* to allow correct handling of the terminal command line.
+        void WriteLine();
+        void WriteLine(string line);
+
+        // List of registered commands. Returned command infos are read only.
+        IEnumerable<ICommandInfo> RegisteredCommands { get; }
+
+        // Creates new command info.
+        ICommandInfo CreateCommandInfo(string shortHelp, string longHelp, bool interactive, Action<string> hnadler,
+            IEnumerable<string> aliases);
+
+        // Registers a new command.
+        void RegisterCommand(string name, ICommandInfo commandInfo);
+    }
+
+    public static class Terminal
+    {
+        public static ITerminal Instance;
+    }
+
     #endregion
 }
 ```
