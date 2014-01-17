@@ -251,27 +251,31 @@ namespace FIVES_NewPlugins
 
     #endregion
 
-    // TODO
-
     #region Motion
+
+    // Plug-in depedencies: EventLoop.
+    // Component dependencies: none.
+
+    // No public API.
+
     #endregion
 
-    #region Physics
+    #region TODO: Physics
     #endregion
 
-    #region Editing
+    #region TODO: Editing
     #endregion
 
-    #region Scripting
+    #region TODO: Scripting
     #endregion
 
-    #region Persistence
+    #region TODO: Persistence
     #endregion
 
-    #region Scalability
+    #region TODO: Scalability
     #endregion
 
-    #region Terminal
+    #region TODO: Terminal
     #endregion
 }
 ```
