@@ -12,7 +12,7 @@ using System.Text;
 
 namespace FIVES_NewPlugins
 {
-    #region KIARA Plugin
+    #region KIARA (incomplete)
 
     // Plug-in depedencies: none.
     // Component dependencies: none.
@@ -62,7 +62,7 @@ namespace FIVES_NewPlugins
 
     #endregion
 
-    #region ClientManager Plugin
+    #region ClientManager
 
     // Plug-in depedencies: KIARA, Authentication.
     // Component dependencies: none.
@@ -126,7 +126,7 @@ namespace FIVES_NewPlugins
 
     #endregion
 
-    #region Authentication Plugin
+    #region Authentication
 
     // Plug-in depedencies: KIARA.
     // Component dependencies: none.
