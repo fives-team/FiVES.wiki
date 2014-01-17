@@ -1,1 +1,1 @@
-Changed name: [[New-Plugin-Interfaces]]
+Moved to [[New-Plugin-Interfaces]].
