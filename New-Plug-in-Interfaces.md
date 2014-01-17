@@ -1,3 +1,9 @@
+This is a set of proposed interfaces for the new generation plug-ins. These interfaces are design with testability and separation of interface and implementation in mind.
+
+For testability, all methods, properties, events and other mockable members in the plug-ins are defined within interfaces. Global objects are defined as fields in static classes which allows to replace them with mocks in the [Setup] phase of the rest and restore in the [TearDown] phase.
+
+To ensure that implementation is correctly separated from the interface, the following code must compile without any implementation code including stubs like `void Method(...) { }` or `SomeType Method(...) { return null; }`.
+
 ```c#
 using System;
 using System.Collections.Generic;
