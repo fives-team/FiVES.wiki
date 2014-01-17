@@ -1,6 +1,6 @@
 This is a set of proposed interfaces for the new generation plug-ins. These interfaces are designed with testability and separation of interface and implementation in mind.
 
-For testability, all methods, properties, events and other mockable members are defined within interfaces. Global objects are defined as fields in static classes which allows to replace them with mocks in the `[Setup]` phase of the test and restore in the `[TearDown]` phase. To further improve testability we should consider implementing some easy-to-use component mocking mechanism, however, this requires further research.
+For testability, all methods, properties, events and other mockable members are defined within interfaces. Global objects are defined as fields in static classes which allows to temporarily replace them with mocks using `[Setup]` and `[TearDown]` test phases. To further improve testability we should consider implementing some easy-to-use component mocking mechanism, however, this requires further research.
 
 To ensure that implementation is correctly separated from the interface, the following code must compile without any implementation code including stubs like `void Method(...) { }` or `SomeType Method(...) { return null; }`. Additionaly only interfaces, delegate definitions and static classes may be used.
 
