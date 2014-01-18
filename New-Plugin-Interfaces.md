@@ -134,6 +134,8 @@ namespace FIVES_New
     // Interface of an object that represents a user account.
     public interface IUserAccount
     {
+        // Returns unique user account id.
+        string GetId();
     }
 
     // Callback used to report authentication results. If the authentication has failed, the authenticatedUser will be set
@@ -145,6 +147,9 @@ namespace FIVES_New
     {
         // Method which starts authentication process. When the authentication is complete, the callback is invoked.
         void Authenticate(IConnection clientConnection, AuthenticationCallback callback);
+
+        // May be used to get the user account object from the user account id.
+        IUserAccount GetUserAccount(string userAccountId);
     }
 
     public static class Authentication
