@@ -185,10 +185,16 @@ namespace FIVES_New
             IEnumerable<int> usedBytesByPreviousCall);
     }
 
+    public interface IAttributeSyncPolicyCollection
+    {
+        // Access or set attribute synchronization policy.
+        ISyncPolicy this[string attributeName] { get; set; }
+    }
+
     public interface IComponentSyncPolicyCollection
     {
         // Access or set component synchronization policy.
-        ISyncPolicy this[string componentName] { get; set; }
+        IAttributeSyncPolicyCollection this[string componentName] { get; }
     }
 
     public interface IEqualSharePolicy : ISyncPolicy
@@ -198,6 +204,18 @@ namespace FIVES_New
 
         // Default component policy. By default it is set to LastReliablePolicy.
         ISyncPolicy DefaultComponentPolicy { get; set; }
+
+        // Policy which synchronizes all changes reliably. Dropped changes are retried until successful.
+        ISyncPolicy ReliablePolicy { get; }
+
+        // Policy which returns all passed changes and ignores all dropped changes.
+        ISyncPolicy UnreliablePolicy { get; }
+
+        // Policy which attempts to re-send dropped changes, but drops them if the same attribute has changed again.
+        ISyncPolicy LastReliablePolicy { get; }
+
+        // Policy which drops all changes and returns an empty collection.
+        ISyncPolicy UnsynchronizedPolicy { get; }
     }
 
     public static class ClientSync
@@ -209,18 +227,6 @@ namespace FIVES_New
         // components, but allows to set custom component policies. This may be used by plug-ins which introduce new 
         // components to define most reasonable policy.
         public static IEqualSharePolicy DefaultPolicy;
-
-        // Policy which synchronizes all changes reliably. Dropped changes are retried until successful.
-        public static ISyncPolicy ReliablePolicy;
-
-        // Policy which returns all passed changes and ignores all dropped changes.
-        public static ISyncPolicy UnreliablePolicy;
-
-        // Policy which attempts to re-send dropped changes, but drops them if the same attribute has changed again.
-        public static ISyncPolicy LastReliablePolicy;
-
-        // Policy which drops all changes and returns an empty collection.
-        public static ISyncPolicy UnsynchronizedPolicy;
     }
 
     #endregion
