@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace FIVES_NewPlugins
+namespace FIVES_New
 {
     #region KIARA (incomplete)
 
@@ -87,9 +87,9 @@ namespace FIVES_NewPlugins
         public IConnection Connection { get; private set; }
     }
 
-    public class ClientEventArgs : EventArgs
+    public class ClientAuthenticatedEventArgs : EventArgs
     {
-        public ClientEventArgs(IAuthenticatedClient client)
+        public ClientAuthenticatedEventArgs(IAuthenticatedClient client)
         {
             Client = client;
         }
@@ -105,7 +105,7 @@ namespace FIVES_NewPlugins
 
         // Events to keep track of client status changes.
         event EventHandler<ConnectionEventArgs> Connected;
-        event EventHandler<ClientEventArgs> Authententicated;
+        event EventHandler<ClientAuthenticatedEventArgs> Authententicated;
         event EventHandler<ConnectionEventArgs> Disconnected;
     }
 
@@ -159,45 +159,63 @@ namespace FIVES_NewPlugins
     // Plug-in depedencies: ClientManager.
     // Component dependencies: none.
 
-    // Synchronization mechanism used for synchronizing attributes fo the component.
-    public interface ISyncMechanism
+    public interface IAttributeChange
     {
-        // This should be extended to allow third-party plug-ins implement their own synchronization mechanisms, such
-        // as last-reliable mechanism. However, we need to do futher research and implement the ClientSync plug-in to
-        // know how to design this interface.
+        IAuthenticatedClient Client { get; }
+        IEntity Entity { get; }
+        IComponentDefinition Component { get; }
+        string AttributeName { get; }
+        object OldValue { get; }
+        object NewValue { get; }
+        DateTime TimeChanged { get; }
     }
 
-    // Policy applied to the component.
     public interface ISyncPolicy
     {
-        // Relative priority of the component.
-        int Priority { get; }
-
-        // Synchronization mechanism.
-        ISyncMechanism Mechanism { get; }
+        // Selects attribute changes, which should be synchronized. Selected changes are sent as updates to the client
+        // in the enumeration order until the bandwidth is exhausted. The remaining changes are dropped. The actual
+        // number of bytes used by the updates that were sent is passed to the next call as a hint.
+        IEnumerable<IAttributeChange> SelectChangesToSync(
+            IEnumerable<IAttributeChange> changes,
+            IEnumerable<int> usedBytesByPreviousCall);
     }
 
-    // Collection of component synchronization policies.
-    public interface ISyncPolicyCollection
+    public interface IComponentSyncPolicyCollection
     {
         // Access or set component synchronization policy.
         ISyncPolicy this[string componentName] { get; set; }
+    }
 
-        // Creates an object implementing ISyncPolicy interface with a given priority and mechanism.
-        ISyncPolicy Create(int priority, ISyncMechanism mechanism);
+    public interface IEqualSharePolicy : ISyncPolicy
+    {
+        // Custom component policies.
+        IComponentSyncPolicyCollection ComponentPolicies { get; }
+
+        // Default component policy. By default it is set to LastReliablePolicy.
+        ISyncPolicy DefaultComponentPolicy { get; set; }
     }
 
     public static class ClientSync
     {
-        // Collection for the component policies.
-        public static ISyncPolicyCollection Policies;
+        // Policy currently used to synchronize all changes. May be assigned to replace default policy.
+        public static ISyncPolicy CurrentPolicy;
 
-        // Default policy applied for components which are not present in the Policies collection.
-        public static ISyncPolicy DefaultPolicy;
+        // Default policy used by the Client Sync. Distributes bandwidths equally to all clients, entities and
+        // components, but allows to set custom component policies. This may be used by plug-ins which introduce new 
+        // components to define most reasonable policy.
+        public static IEqualSharePolicy DefaultPolicy;
 
-        // Pre-defined synchronization mechanisms.
-        public static ISyncMechanism ReliableMechanism;
-        public static ISyncMechanism UnreliableMechanism;
+        // Policy which synchronizes all changes reliably. Dropped changes are retried until successful.
+        public static ISyncPolicy ReliablePolicy;
+
+        // Policy which returns all passed changes and ignores all dropped changes.
+        public static ISyncPolicy UnreliablePolicy;
+
+        // Policy which attempts to re-send dropped changes, but drops them if the same attribute has changed again.
+        public static ISyncPolicy LastReliablePolicy;
+
+        // Policy which drops all changes and returns an empty collection.
+        public static ISyncPolicy UnsynchronizedPolicy;
     }
 
     #endregion
@@ -205,7 +223,7 @@ namespace FIVES_NewPlugins
     #region Avatar
 
     // Plug-in depedencies: ClientManager.
-    // Component dependencies: none.
+    // Component dependencies: meshResource, scale, velocity, rotVelocity.
 
     // No plug-in API.
 
@@ -216,7 +234,49 @@ namespace FIVES_NewPlugins
     // Plug-in depedencies: ClientManager, EventLoop.
     // Component dependencies: none.
 
-    // No plug-in API.
+    // Defines animation configuration.
+    public interface IAnimationConfig
+    {
+        float StartFrame { get; }
+        float EndFrame { get; }
+        int Cycles { get; }
+        float Speed { get; }
+    }
+
+    public class AnimationEventArgs : EventArgs
+    {
+        public AnimationEventArgs(IEntity entity, string animationName, IAnimationConfig config)
+        {
+            Entity = entity;
+            AnimationName = animationName;
+            Config = config;
+        }
+
+        public IEntity Entity { get; private set; }
+        public string AnimationName { get; private set; }
+        public IAnimationConfig Config { get; private set; }
+    }
+
+    public interface IAnimation
+    {
+        // Methods control server- and client-side animations.
+        void StartServersideAnimation(IEntity entity, string animationName, IAnimationConfig config);
+        void StopServersideAnimation(IEntity entity, string animationName);
+        void StartClientsideAnimation(IEntity entity, string animationName, IAnimationConfig config);
+        void StopStopClientsideAnimation(IEntity entity, string animationName);
+
+        // Occur when a client side animations are started or stopped.
+        event EventHandler<AnimationEventArgs> StartedClientAnimation;
+        event EventHandler<AnimationEventArgs> StoppedClientAnimation;
+
+        // Constructs an animation configuration object.
+        IAnimationConfig CreateAnimationConfig(float startFrame, float endFrame, int cycles, float speed);
+    }
+
+    public static class Animation
+    {
+        public static IAnimation Instance;
+    }
 
     #endregion
 
@@ -254,7 +314,7 @@ namespace FIVES_NewPlugins
     #region Motion
 
     // Plug-in depedencies: EventLoop.
-    // Component dependencies: none.
+    // Component dependencies: position, orientation.
 
     // No plug-in API.
 
@@ -266,7 +326,7 @@ namespace FIVES_NewPlugins
     #region Authoring (former Editing)
 
     // Plug-in depedencies: ClientManager.
-    // Component dependencies: none.
+    // Component dependencies: position, orientation, scale, meshResource.
 
     // No public API.
 
