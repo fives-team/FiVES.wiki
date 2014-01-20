@@ -164,7 +164,18 @@ namespace FIVES_New
     // Plug-in depedencies: ClientManager.
     // Component dependencies: none.
 
-    public interface IAttributeChange
+    public interface IUpdate
+    {
+        int Id { get; }
+        IAuthenticatedClient Client { get; }
+        IEntity Entity { get; }
+        IComponentDefinition Component { get; }
+        string AttributeName { get; }
+        object NewValue { get; }
+        bool RequestACK { get; }
+    }
+
+    public interface IChange
     {
         IAuthenticatedClient Client { get; }
         IEntity Entity { get; }
@@ -180,9 +191,8 @@ namespace FIVES_New
         // Selects attribute changes, which should be synchronized. Selected changes are sent as updates to the client
         // in the enumeration order until the bandwidth is exhausted. The remaining changes are dropped. The actual
         // number of bytes used by the updates that were sent is passed to the next call as a hint.
-        IEnumerable<IAttributeChange> SelectChangesToSync(
-            IEnumerable<IAttributeChange> changes,
-            IEnumerable<int> usedBytesByPreviousCall);
+        IEnumerable<IUpdate> SelectChangesToSync(IEnumerable<IChange> changes, IEnumerable<int> usedBytesPerChange,
+            IEnumerable<int> ackedUpdates);
     }
 
     public interface IAttributeSyncPolicyCollection
@@ -268,13 +278,22 @@ namespace FIVES_New
         public IAnimationConfig Config { get; private set; }
     }
 
+    public interface IRunningAnimation
+    {
+        IEntity Entity { get; }
+        string AnimationName { get; }
+        IAnimationConfig Config { get; }
+    }
+
     public interface IAnimation
     {
-        // Methods control server- and client-side animations.
+        // Methods to control server- and client-side animations.
         void StartServersideAnimation(IEntity entity, string animationName, IAnimationConfig config);
         void StopServersideAnimation(IEntity entity, string animationName);
         void StartClientsideAnimation(IEntity entity, string animationName, IAnimationConfig config);
-        void StopStopClientsideAnimation(IEntity entity, string animationName);
+        void StopClientsideAnimation(IEntity entity, string animationName);
+
+        IEnumerable<IRunningAnimation> RunningClientAnimations { get; }
 
         // Occur when a client side animations are started or stopped.
         event EventHandler<AnimationEventArgs> StartedClientAnimation;
