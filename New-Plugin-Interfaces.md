@@ -8,6 +8,7 @@ To ensure that implementation is correctly separated from the interface, the fol
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Text;
 
 namespace FIVES_New
@@ -374,6 +375,22 @@ namespace FIVES_New
         object Execute(string script);
     }
 
+    public class ScriptEventArgs : EventArgs
+    {
+        public ScriptEventArgs(object[] eventArgs)
+        {
+            EventArgs = eventArgs;
+        }
+
+        public object[] EventArgs { get; private set; }
+    }
+
+    // Interface implemented by the custom event provider.
+    public interface IEventProvider
+    {
+        event EventHandler<ScriptEventArgs> RaisedEvent;
+    }
+
     public class JSContextEventArgs : EventArgs
     {
         public JSContextEventArgs(IJSContext context)
@@ -387,8 +404,11 @@ namespace FIVES_New
     // Interface to allow modifying scripting environment for the server scripts.
     public interface IScripting
     {
-        // Registers a new global object available to the server scripts.
-        void RegisterGlobalObject(string name, object nativeObject);
+        // Registers a new global object for server scripts.
+        void RegisterGlobalObject(string name, object cSharpObject);
+
+        // Registers a new event available for server scripts.
+        void RegisterNewEvent(string name, IEventProvider eventProvider);
 
         // Event is invoked when a new context is created for an entity with server script. Script will already contain
         // all configured global objects. This can be used to perform advanced context initialization.
@@ -407,7 +427,6 @@ namespace FIVES_New
     // Plug-in depedencies: none.
     // Component dependencies: none.
 
-    // Collection which allows to provide and access custom data which must be persisted.
     public interface ICustomDataCollection
     {
         object this[string key] { get; set; }
@@ -415,17 +434,99 @@ namespace FIVES_New
 
     public static class Persistence
     {
+        // Collection to access persisted custom plug-in data.
         public static ICustomDataCollection CustomData;
     }
 
     #endregion
 
-    #region Scalability
+    #region ServerSync
 
     // Plug-in depedencies: KIARA.
     // Component dependencies: none.
 
-    // No plug-in API.
+    public interface IAreaOrResponsibility : ISerializable
+    {
+        // Checks if this AoR includes a given entity.
+        bool IsResponsibleFor(IEntity entity);
+    }
+
+    public class ChangedAoREventArgs : EventArgs
+    {
+        public ChangedAoREventArgs(string pluginName, IAreaOrResponsibility aor)
+        {
+            PluginName = pluginName;
+            AoR = aor;
+        }
+
+        public string PluginName { get; private set; }
+        public IAreaOrResponsibility AoR { get; private set; }
+    }
+
+    public interface IAoRCollection
+    {
+        // Provides interface to change the AoR of a plug-in.
+        IAreaOrResponsibility this[string pluginName] { get; set; }
+
+        // Event which is triggered when the AoR has changed.
+        event EventHandler<ChangedAoREventArgs> Changed;
+    }
+
+    public interface IAreaOfInterest : ISerializable
+    {
+        // Checks if this AoI includes a given entity added event.
+        bool IsInterestedInEntityAdded(EntityEventArgs args);
+
+        // Checks if this AoI includes a given entity removed event.
+        bool IsInterestedInEntityRemoved(EntityEventArgs args);
+
+        // Checks if this AoI includes a given attribute changed
+        // event.
+        bool IsInterestedInAttributeChanged(
+            ChangedAttributeEventArgs args);
+    }
+
+    public class ChangedAoIEventArgs : EventArgs
+    {
+        public ChangedAoIEventArgs(string pluginName, IAreaOfInterest aoi)
+        {
+            PluginName = pluginName;
+            AoI = aoi;
+        }
+
+        public string PluginName { get; private set; }
+        public IAreaOfInterest AoI { get; private set; }
+    }
+    
+    public interface IAoICollection
+    {
+        // Provides interface to change the AoI of a plug-in.
+        IAreaOfInterest this[string pluginName] { get; set; }
+
+        // Event which is triggered when the AoI has changed.
+        event EventHandler<ChangedAoIEventArgs> Changed;
+    }
+
+    public interface IServer
+    {
+        // KIARA connection to the remote server.
+        IConnection Connection { get; }
+
+        // Remote collection of the areas-or-reponsibility.
+        IAoRCollection AoR { get; }
+
+        // Remote collection of the areas-or-interest.
+        IAoICollection AoI { get; }
+    }
+
+    public static class ServerSync
+    {
+        // Collection of remote servers.
+        public static IEnumerable<IServer> RemoteServers;
+
+        // Local server.
+        public static IServer LocalServer;
+    }
 
     #endregion
 
@@ -453,7 +554,7 @@ namespace FIVES_New
         IEnumerable<ICommandInfo> RegisteredCommands { get; }
 
         // Creates new command info.
-        ICommandInfo CreateCommandInfo(string shortHelp, string longHelp, bool interactive, Action<string> hnadler,
+        ICommandInfo CreateCommandInfo(string shortHelp, string longHelp, bool interactive, Action<string> handler,
             IEnumerable<string> aliases);
 
         // Registers a new command.
