@@ -13,6 +13,7 @@ Welcome to the FiVES wiki! In the following, you will find an overview of main c
 * [[Plugin Documentation Template]]
 
 **Plugin Documentation**
+* [[Avatar]]
 * [[EventLoop]]
 * [[KeyframeAnimation]]
 * [[Location]]
