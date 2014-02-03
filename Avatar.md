@@ -33,8 +33,12 @@ N/A
 
 ## Service Interface
 <pre>
-  service.function_1 (signature)
-  service.function_2 (signature)
+    avatar.getAvatarEntityGuid (Connection, string)
+    avatar.changeAppearance (Connection, string, Vector)
+    avatar.startAvatarMotionInDirection (Connection, Vector)
+    avatar.setAvatarForwardBackwardMotion (Connection, float)
+    avatar.setAvatarLeftRightMotion (Connection, float)
+    avatar.setAvatarSpinAroundAxis (Connection, Vector, float)
 </pre>
 
 * **service.function_1** : _Enter description of service function 1 here_
