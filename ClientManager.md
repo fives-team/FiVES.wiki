@@ -1,6 +1,6 @@
 # ClientManager
 
-_Manages connected clients and their API_
+_Manages connected clients and their API._
 
 ## Dependecies
 
