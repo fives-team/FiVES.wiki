@@ -29,6 +29,11 @@ struct EntityInfo {
     Quat orientation;
     Vector scale;
 }
+
+struct MeshResource {
+    string uri;
+    bool visible;
+}
 ```
 
 ### Service _kiara_
@@ -58,6 +63,9 @@ void updateOrientation(string guid, Quat orientation, int timestamp);
 ```
 // Creates an entity at position (x, y, z).
 void createEntityAt(float x, float y, float z);
+
+// Creates a new entity at a given position, orientation, scale and with a given mesh.
+string createMeshEntity(Vector position, Quat orientation, Vector scale, MeshResource mesh);
 ```
 
 ### Service _motion_
