@@ -10,7 +10,7 @@ _Manages connected clients and their API_
 
 ### Component Dependencies
 * _position_
-* _orientation
+* _orientation_
 * _scale_
 * _meshResource_
 
