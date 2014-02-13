@@ -9,7 +9,7 @@ _Performs the authentication of the connected clients._
 
 ## API
 
-```
+```cs
 public class Authentication {
     /// <summary>
     /// Authenticate the user with a specified <paramref name="login"/> and <paramref name="password"/>. Returns
