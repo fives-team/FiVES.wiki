@@ -37,3 +37,5 @@ public class Terminal
 ## Additional Notes
 
 This API plug-in provides can be used to register new commands. This allows to monitor and control the state of the server at run-time. For usage example, please see Client Manager.
+
+This plug-in should be renamed either into Console or to CommandLine, as terminal is typically a device, while console is what is associated with the command-line interface.
