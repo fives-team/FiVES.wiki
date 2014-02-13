@@ -21,7 +21,7 @@ public class ClientManager
 {
     public static ClientManager Instance;
 
-/// <summary>
+    /// <summary>
     /// Registers the client service.
     /// </summary>
     /// <example>
