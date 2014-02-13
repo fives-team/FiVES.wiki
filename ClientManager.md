@@ -16,7 +16,7 @@ _Manages connected clients and their API._
 
 ## API
 
-```
+```cs
 public class ClientManager
 {
     public static ClientManager Instance;
