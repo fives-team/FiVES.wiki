@@ -13,13 +13,21 @@ Welcome to the FiVES wiki! In the following, you will find an overview of main c
 * [[Plugin Documentation Template]]
 
 **Plugin Documentation**
+* [[Auth]]
 * [[Avatar]]
+* [[ClientManager]]
+* [[Editing]]
 * [[EventLoop]]
 * [[KeyframeAnimation]]
+* [[KIARA]]
 * [[Location]]
 * [[Motion]]
-* [[StaticScenery]]
+* [[Persistence]]
+* [[Renderable]]
 * [[Scalability]]
+* [[Scripting]]
+* [[StaticScenery]]
+* [[Terminal]]
 
 ## World Representation
 
