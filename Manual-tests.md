@@ -1,6 +1,6 @@
 ## Testing
 
-Before committing or merging into develop branch one must run automatic unit tests on the server and perform the following manual testing steps on the client. Only commit if all tests pass. In the future we plan to replace manual tests on the client with some automated testing framework. For merges to the master branch (release) all tests must pass in both Release and Debug, both using Mono and .NET runtimes (on Windows), both in Linux and Windows.
+Before committing or merging into develop branch one must run automatic unit tests on the server and perform the following manual testing steps on the client. Only commit if all tests pass. In the future we plan to replace manual tests on the client with some automated testing framework. For merges to the master branch (release) all tests must pass in both Release and Debug, both using .NET runtimes on Windows and using Mono on Linux.
 
 app.config of Project FIVES (main project) has to be adapted in Line *5*, according to the used runtime:
 
