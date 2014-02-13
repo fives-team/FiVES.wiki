@@ -44,3 +44,7 @@ _Enter a short description of what the intended use of the plugin is_
 
 * **service.function_1** : _Enter description of service function 1 here_
 * ...
+
+## Additional Notes
+
+Some additional notes.
