@@ -5,7 +5,7 @@ _Performs the authentication of the connected clients._
 ## Dependecies
 
 ### Plugin Dependencies
-* *KIARA* : _KIARA is used identify the authenticating client_
+* *KIARA* : _`Connection` class is used as parameter to identify the authenticating client_
 
 ## API
 
