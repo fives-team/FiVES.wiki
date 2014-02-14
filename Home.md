@@ -7,7 +7,7 @@ Welcome to the FiVES wiki! In the following, you will find an overview of main c
 * [[KIARA-Service-Interface]]
 
 **Development Guidelines:**
-* [[Manual Tests]]
+* [[Manual Tests]] / [[Selenium Tests]]
 * [[Plugin Development Guidelines]]
 * [[Code Style Guidelines]]
 * [[Plugin Documentation Template]]
