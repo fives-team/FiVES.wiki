@@ -2,7 +2,7 @@ Selenium is a browser driver framework, which we use for automating UI tests wit
 
 # Installation
 
-To use Selenium one needs to download and install the Chromedriver 2.9 from http://chromedriver.storage.googleapis.com/index.html?path=2.9/. Please downooad the archive corresponding for the operating system you install Selenium on and unpack it somewhere convenient. Then add the folder containing the unpacked binary to the PATH variable.
+To use Selenium one needs to download and install the Chromedriver 2.9 from http://chromedriver.storage.googleapis.com/index.html?path=2.9/. Please downooad the archive corresponding for the operating system you install Selenium on and unpack it somewhere convenient, e.g. `C:\Selenium\ChromeDriver\chromedriver.exe` or `~/chromedriver/chromedriver`. Then add the folder containing the unpacked binary to the PATH variable.
 
 On **Windows 7**. Open Computer -> Properties -> Advanced System Settings (in the list on the left) -> Advanced (tab) -> Environment Variables... (button in the bottom). There find the PATH in the list or create one if it's missing. Add the full path to the containing directory to the end of the list. Use ";" as a separator for directories in the PATH.
 
