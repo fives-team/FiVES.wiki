@@ -6,7 +6,7 @@ To use Selenium one needs to download and install the Chromedriver 2.9 from http
 
 On **Windows 7**. Open Computer -> Properties -> Advanced System Settings (in the list on the left) -> Advanced (tab) -> Environment Variables... (button in the bottom). There find the PATH in the list or create one if it's missing. Add the full path to the containing directory to the end of the list. Use ";" as a separator for directories in the PATH.
 
-On **Ubuntu**. First rename the binary "chromedriver" into "chromedriver.exe" because otherwise Selenium doesn't find it, then add the following line to the `.bash_profile`: `export PATH=$PATH:/dir/where/chromedriver/is/`. Reboot your computer.
+On **Ubuntu**. First rename the binary "chromedriver" into "chromedriver.exe" because otherwise Selenium doesn't find it, then add the following line to the `~/.bash_profile`: `export PATH=$PATH:/dir/where/chromedriver/is/`. Reboot your computer.
 
 # Usage
 
