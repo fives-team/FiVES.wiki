@@ -32,7 +32,7 @@ public void StopServer()
 }
 ```
 
-**Starting and stopping Chrome driver***
+**Starting and stopping Chrome driver**
 
 ```cs
 IWebDriver driver = new ChromeDriver();
@@ -68,7 +68,7 @@ Note that `try-finally` is required to make sure that no Chrome instances are le
 driver.Navigate().GoToUrl("http://localhost/projects/test-client/client.xhtml");
 ```
 
-**Logging in***
+**Logging in**
 
 ```cs
 Tools.Login(driver, "username", "password");
@@ -101,7 +101,7 @@ var currentTranslation = avatarTransformElement.GetAttribute("translation");
 wait.Until(d => avatarTransformElement.GetAttribute("translation") != currentTranslation);
 ```
 
-**Pressing/releasing some keys***
+**Pressing/releasing some keys**
 
 ```cs
 IHasInputDevices input1 = driver1 as IHasInputDevices;
