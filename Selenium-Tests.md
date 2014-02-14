@@ -14,7 +14,7 @@ Tests are created with NUnit framework, but you can you Selenium API to drive th
 
 A few useful code snippets:
 
-**Starting/stopping FIVES server before/after all tests **
+**Starting/stopping FIVES server before/after all tests**
 
 ```cs
 [TestFixtureSetUp]
