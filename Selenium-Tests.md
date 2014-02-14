@@ -81,13 +81,13 @@ var jsExecutor = driver as IJavaScriptExecutor;
 string avatarGuid = (string)jsExecutor.ExecuteScript("return FIVES.AvatarEntityGuid");
 ```
 
-Note that if you use `return` keyword in the script, the returned value is returned to C#. You can also pass values from C# to JavaScript:
+Note that if you use `return` keyword in the script, the returned value is returned to C#. You can also pass values from C# to JavaScript, which become available via `arguments` array:
 
 ```cs
 jsExecutor.ExecuteScript("alert(arguments[0] + ':' + arguments[1])", "foobar", 42);
 ```
 
-This will show the popup with "foobar42" message.
+This will show a popup with text "foobar:42".
 
 **Waiting until an element with a given ID appears in the DOM**
 
