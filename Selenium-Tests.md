@@ -2,7 +2,7 @@ Selenium is a browser driver framework, which we use for automating UI tests wit
 
 # Installation
 
-To use Selenium one needs to download and install the Chromedriver 2.9 from http://chromedriver.storage.googleapis.com/index.html?path=2.9/. Please download the archive corresponding to the operating system you install Selenium on and unpack it somewhere convenient, e.g. `C:\Selenium\ChromeDriver\chromedriver.exe` or `~/chromedriver/chromedriver`. Then depending on the OS do the following:
+To use Selenium one needs to download and install the Chromedriver 2.9 from http://chromedriver.storage.googleapis.com/index.html?path=2.9/. Please download the archive corresponding to the operating system you want to run Selenium on and unpack it somewhere convenient, e.g. `C:\Selenium\ChromeDriver\chromedriver.exe` or `~/chromedriver/chromedriver`. Then depending on the OS do the following:
 
 On **Windows 7**. Right-click Computer in Start Menu, select Properties, click on Advanced System Settings in the list on the left, switch to Advanced tabm click on Environment Variables button in the bottom. There find the PATH variable in the top (user) list or create one if it's missing. Edit it and add the full path to the containing directory to the end of the list. Use ";" to separate new entry from the previous ones if any. Restart Visual Studio.
 
