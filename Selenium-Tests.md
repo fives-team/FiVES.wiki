@@ -6,7 +6,7 @@ To use Selenium one needs to download and install the Chromedriver 2.9 from http
 
 On **Windows 7**. Right-click Computer in Start Menu, select Properties, click on Advanced System Settings in the list on the left, switch to Advanced tab, click on Environment Variables button in the bottom. There find the PATH variable in the top (user) list or create one if it's missing. Edit it and add the full path of the directory with `chromedriver.exe` to the end of the list. Use ";" to separate new entry from the previous ones if any. Click OK and OK. Restart Visual Studio.
 
-On **Ubuntu**. First rename the binary `chromedriver` into `chromedriver.exe`, because otherwise Selenium doesn't find it. Then add the following line to the `~/.bash_profile`: `export PATH=$PATH:~/path/to/chromedriver`, where `~/path/to/chromedriver` is a full path to directory containing `chromedriver.exe`. Reboot.
+On **Ubuntu**. First rename the binary `chromedriver` into `chromedriver.exe`, because otherwise Selenium doesn't find it. Then add the following line to the `~/.bash_profile`: `export PATH=$PATH:/path/to/chromedriver`, where `/path/to/chromedriver` should be replaced with full path to directory containing `chromedriver.exe`. Reboot.
 
 # Usage
 
