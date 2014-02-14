@@ -81,7 +81,7 @@ var jsExecutor = driver as IJavaScriptExecutor;
 string avatarGuid = (string)jsExecutor.ExecuteScript("return FIVES.AvatarEntityGuid");
 ```
 
-Note that if you use `return` keyword in the script, the returned value can be converted to C#.
+Note that if you use `return` keyword in the script, the returned value is returned to C#.
 
 **Waiting until an element with a given ID appears in the DOM**
 
@@ -136,3 +136,9 @@ jsExecutor.ExecuteScript(
 ```
 
 Note that it's possible to pass arguments from C#, which are available via `arguments` array in JavaScript.
+
+# Documentation
+
+http://docs.seleniumhq.org/docs/03_webdriver.jsp
+http://docs.seleniumhq.org/docs/04_webdriver_advanced.jsp
+http://selenium.googlecode.com/svn/trunk/docs/api/dotnet/index.html
