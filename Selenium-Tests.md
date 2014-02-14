@@ -4,17 +4,17 @@ Selenium is a browser driver framework, which we use for automating UI tests wit
 
 To use Selenium one needs to download and install the Chromedriver 2.9 from http://chromedriver.storage.googleapis.com/index.html?path=2.9/. Please download the archive corresponding to the operating system you install Selenium on and unpack it somewhere convenient, e.g. `C:\Selenium\ChromeDriver\chromedriver.exe` or `~/chromedriver/chromedriver`. Then depending on the OS do the following:
 
-On **Windows 7**. Open Computer -> Properties -> Advanced System Settings (in the list on the left) -> Advanced (tab) -> Environment Variables... (button in the bottom). There find the PATH in the list or create one if it's missing. Add the full path to the containing directory to the end of the list. Use ";" as a separator for directories in the PATH.
+On **Windows 7**. Right-click Computer in Start Menu, select Properties, click on Advanced System Settings in the list on the left, switch to Advanced tabm click on Environment Variables button in the bottom. There find the PATH variable in the top (user) list or create one if it's missing. Edit it and add the full path to the containing directory to the end of the list. Use ";" to separate new entry from the previous ones if any. Restart Visual Studio.
 
-On **Ubuntu**. First rename the binary "chromedriver" into "chromedriver.exe", because otherwise Selenium doesn't find it. Then add the following line to the `~/.bash_profile`: `export PATH=$PATH:/dir/where/chromedriver/is/`. Reboot your computer.
+On **Ubuntu**. First rename the binary "chromedriver" into "chromedriver.exe", because otherwise Selenium doesn't find it. Then add the following line to the `~/.bash_profile`: `export PATH=$PATH:~/path/to/chromedriver`. Reboot.
 
 # Usage
 
-Tests are created withing NUnit framework, but you can you Selenium assemblies to drive the browser. If you try to use SendKeys` and `Click` and they fail - try using JavaScript (see snippet below).
+Tests are created with NUnit framework, but you can you Selenium API to drive the browser.
 
 A few useful code snippets:
 
-**Starting/stopping FIVES server for the whole TextFixture**
+**Starting/stopping FIVES server before/after all tests **
 
 ```cs
 [TestFixtureSetUp]
@@ -32,7 +32,7 @@ public void StopServer()
 }
 ```
 
-**Starting and stopping Chrome driver**
+**Starting and stopping Chrome driver (opens a new window)**
 
 ```cs
 IWebDriver driver = new ChromeDriver();
@@ -46,20 +46,20 @@ finally
 }
 ```
 
-Note that `try-finally` is required to make sure that no Chrome instances are left over if the test fails. Alternatively you can use:
+Note that `try-finally` is required to make sure that no Chrome instances are properly closed even if the test fails. Alternatively you can use:
 
 ```cs
 [SetUp]
-        public void StartChrome()
-        {
-            driver = new ChromeDriver();
-        }
+public void StartChrome()
+{
+    driver = new ChromeDriver();
+}
 
-        [TearDown]
-        public void QuitChrome()
-        {
-            driver.Quit();
-        }
+[TearDown]
+public void QuitChrome()
+{
+    driver.Quit();
+}
 ```
 
 **Opening a page**
@@ -81,7 +81,13 @@ var jsExecutor = driver as IJavaScriptExecutor;
 string avatarGuid = (string)jsExecutor.ExecuteScript("return FIVES.AvatarEntityGuid");
 ```
 
-Note that if you use `return` keyword in the script, the returned value is returned to C#.
+Note that if you use `return` keyword in the script, the returned value is returned to C#. You can also pass values from C# to JavaScript:
+
+```
+jsExecutor.ExecuteScript("alert(arguments[0] + ":" + arguments[1])", "foobar", 42);
+```
+
+This will show the popup with "foobar42" message.
 
 **Waiting until an element with a given ID appears in the DOM**
 
@@ -111,7 +117,7 @@ wait.Until(d => avatarTransformElement.GetAttribute("translation") != currentTra
 input1.Keyboard.ReleaseKey("w");
 ```
 
-The snippet above ensures that avatar actually moves at least a bit before releasing the key.
+This snippet ensures that avatar actually moves at least a bit before releasing the key.
 
 **Entering text and clicking with Selenium API**
 
@@ -128,18 +134,15 @@ This seems to fail with elements positioned absolutely. Please see next snippet.
 **Entering text and clicking with JavaScript**
 
 ```cs
-var jsExecutor = driver as IJavaScriptExecutor;
 jsExecutor.ExecuteScript(
     "$('#signin-login').val(arguments[0]);" + 
     "$('#signin-password').val(arguments[1]);" +
     "$('#signin-btn').click();", username, password);
 ```
 
-Note that it's possible to pass arguments from C#, which are available via `arguments` array in JavaScript.
-
 # Documentation
 
-[Tutorials](http://docs.seleniumhq.org/docs/03_webdriver.jsp)
+[Tutorial](http://docs.seleniumhq.org/docs/03_webdriver.jsp)
 
 [Advanced Usage](http://docs.seleniumhq.org/docs/04_webdriver_advanced.jsp)
 
