@@ -6,7 +6,7 @@ FiVES comes with a sample implementation of a browser-based Web-client. The clie
 
 ## World Representation
 
-The Web-client mirrors the world representation that is introduced by the core on client side. When the client connects to the server, it receives the current World state in terms on Entity objects that are then maintained in the Entity Registry. Having established the connection once, the client continuously receives updates for specific entities from the server, and updates the changed attributes of updated entities accordingly.
+The Web-client mirrors the world representation that is introduced by the core on server side. When the client connects to the server, it receives the current World state in terms of Entity objects that are then maintained in the Entity Registry. Having established the connection once, the client continuously receives updates for specific entities from the server, and updates the changed attributes of updated entities accordingly.
 
 ## Plugin- and Event-System
 
@@ -20,3 +20,9 @@ For inter-plugin communication and communication with the core, the Web-Client i
 * **onEntityGeometryCreated(_entity_)** : Fired as soon as creation of Entity Geometry has finished.
 
 All functions to register to events are contained in the _FIVES.Events_ namespace.
+
+## XML3D View
+
+The link between the entity object and the XML3D View (or scene) is established by the Scene Manager. The scene manager reads the entity attributes that are related to 3D rendering (mesh resource, position, orientation ... ) and translates them to XML3D nodes, e.g. by translating position, orientation and scale attributes to an XML3D transform node.
+
+External references to mesh resources given in the URI attribute of the mesh component are loaded by the ResourceManager. As soon as a new entity with an attached 3D mesh is added to the scene - or the uri attribute of the mesh component of an existing entity changes, triggering a change of the 3D representation of an entity in the scene - , the resource manager requests the XML3D description of the mesh from the provided URI, adapts ID attributes of received nodes, and adds the XML3D geometry description to the scene, triggering an _OnGeometryCreated_ event for the entity when done.
