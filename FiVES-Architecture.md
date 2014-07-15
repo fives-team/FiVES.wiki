@@ -1,5 +1,5 @@
 # Server
-![FiVES Server Architecture](https://github.com/rryk/FiVES/blob/develop/Docs/FivesArch_reworked.png)
+![FiVES Server Architecture](https://raw.githubusercontent.com/rryk/FiVES/develop/Docs/FivesArch_reworked.png)
 
 ## Core
 
