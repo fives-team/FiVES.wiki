@@ -12,7 +12,7 @@ On **Ubuntu**. First rename the binary `chromedriver` into `chromedriver.exe`, b
 
 ## Web Server
 
-Selenium tests expect a Web Server running on the `localhost` mapping path on the server `projects/test-client` to `[FIVES]/WebClient` directory, where `[FIVES]` is a root directory of the project. We do not provide instructions on setting up a local server, but refer to documentation of the server of your choice. For example, you may use [XAMPP](https://www.apachefriends.org/index.html) on Windows or [apache2](http://packages.ubuntu.com/search?keywords=apache2) on Linux.
+Selenium tests expect a Web Server running on the `localhost` mapping path on the server `/projects/test-client` to `[ProjectRoot]/WebClient` directory. We do not provide the instructions on setting up a local server, but refer to the documentation of a server of your choice. For example, you may use [XAMPP](https://www.apachefriends.org/index.html).
 
 After installing, please test your setup. Opening [http://localhost/projects/test-client/client.xhtml](http://localhost/projects/test-client/client.xhtml) in a browser should display a test application.
 
