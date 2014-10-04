@@ -2,11 +2,17 @@ Selenium is a browser driver framework, which we use for automating UI tests wit
 
 # Installation
 
+## Chrome Driver
+
 To use Selenium one needs to download and install the Chromedriver 2.9 from http://chromedriver.storage.googleapis.com/index.html?path=2.9/. Please download the archive corresponding to the operating system you want to run Selenium on and unpack it somewhere convenient, e.g. `C:\Selenium\ChromeDriver\chromedriver.exe` or `~/chromedriver/chromedriver`. Then depending on the OS do the following:
 
 On **Windows 7**. Right-click Computer in Start Menu, select Properties, click on Advanced System Settings in the list on the left, switch to Advanced tab, click on Environment Variables button in the bottom. There find the PATH variable in the top (user) list or create one if it's missing. Edit it and add the full path of the directory with `chromedriver.exe` to the end of the list. Use ";" to separate new entry from the previous ones if any. Click OK and OK. Restart Visual Studio.
 
 On **Ubuntu**. First rename the binary `chromedriver` into `chromedriver.exe`, because otherwise Selenium doesn't find it. Then add the following line to the `~/.bash_profile`: `export PATH=$PATH:/path/to/chromedriver`, where `/path/to/chromedriver` should be replaced with full path to directory containing `chromedriver.exe`. Reboot.
+
+## Web Server
+
+Selenium tests expect a Web Server running on the `localhost` mapping path on the server `projects/test-client` to `[FIVES]/WebClient` directory, where `[FIVES]` is a root directory of the project. We do not provide instructions on setting up a local server, but refer to documentation of the server of your choice. For example, you may use [XAMPP](https://www.apachefriends.org/index.html) on Windows or [apache2](http://packages.ubuntu.com/search?keywords=apache2) on Linux.
 
 # Usage
 
